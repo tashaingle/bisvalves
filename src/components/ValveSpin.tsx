@@ -82,18 +82,20 @@ export function ValveSpin({
       ctx.drawImage(img, (cv.width - w) / 2, (cv.height - h) / 2, w, h);
     };
 
-    // Draws the turntable at a fractional position: the frame before it, then
-    // the frame after it faded in on top, so the turn glides between renders
-    // instead of stepping from one to the next.
+    // In auto mode the turntable is drawn at a fractional position: the frame
+    // before it, then the frame after it faded in on top, so a slow turn
+    // glides between renders. Scroll mode shows one crisp frame at a time,
+    // since a page held mid-scroll would otherwise sit on a soft double image.
+    const blend = mode === "auto";
     const draw = (pos: number) => {
       const p = ((pos % FRAMES) + FRAMES) % FRAMES;
-      const i = Math.floor(p);
+      const i = blend ? Math.floor(p) : Math.round(p) % FRAMES;
       const a = nearest(i);
       if (a < 0) return;
       const next = (i + 1) % FRAMES;
       // Blend in sixteenths: smooth to the eye, and an unchanged key skips
       // redrawing when nothing has moved.
-      const mix = ready[next] && a === i ? Math.round((p - i) * 16) / 16 : 0;
+      const mix = blend && ready[next] && a === i ? Math.round((p - i) * 16) / 16 : 0;
       const key = a * 32 + Math.round(mix * 16);
       if (key === shown) return;
       shown = key;
