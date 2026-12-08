@@ -9,8 +9,8 @@ const sheetCodes = (code: string) =>
 
 // Finds the datasheet PDF for a product code. Codes on the site are sometimes
 // more specific than the catalogue sheets (BNV10FC-TB, 3SV25/37), so fall back
-// to the code before its last "-" or "/", then to a pressure variant of it in
-// the same range (NR25 -> NR25-12K).
+// to the code before its last "-" or "/", then to a sheet covering it with
+// other sizes or pressures in the same range (NR25 -> NR25-12K, UL75 -> UL75/50).
 export function datasheetFor(code: string, category: string): Datasheet | undefined {
   const sheets = datasheets.filter((d) => d.kind === "datasheet" && d.code);
   // Gas variants keep their "-G" sheet: 6B37-A3-G -> S-6B37-G.
@@ -28,7 +28,9 @@ export function datasheetFor(code: string, category: string): Datasheet | undefi
     if (cut <= 0) break;
     candidate = candidate.slice(0, cut);
   }
-  return sheets.find((d) => d.category === category && d.code!.startsWith(`${code}-`));
+  return sheets.find(
+    (d) => d.category === category && (d.code!.startsWith(`${code}-`) || d.code!.startsWith(`${code}/`)),
+  );
 }
 
 export function rangeOverview(category: string): Datasheet | undefined {
