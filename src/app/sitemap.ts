@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { site } from "@/lib/site";
 import { categories, products } from "@/lib/products";
+import { posts } from "@/lib/posts";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
@@ -11,6 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/about",
     "/technical-resources",
     "/quality",
+    "/news",
     "/contact",
   ].map((path) => ({
     url: `${site.url}${path}`,
@@ -26,6 +28,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...products.map((p) => ({
       url: `${site.url}/products/${p.category}/${p.slug}`,
       lastModified: now,
+    })),
+    ...posts.map((p) => ({
+      url: `${site.url}/news/${p.slug}`,
+      lastModified: new Date(p.date),
     })),
   ];
 }

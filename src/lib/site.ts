@@ -58,6 +58,7 @@ export const nav = [
   { href: "/technical-resources", label: "Datasheets" },
   { href: "/capabilities", label: "Capabilities" },
   { href: "/about", label: "About" },
+  { href: "/news", label: "News" },
   { href: "/contact", label: "Contact" },
 ];
 
