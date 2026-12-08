@@ -1,47 +1,52 @@
 import Image from "next/image";
-import Link from "next/link";
 import { certifications } from "@/lib/resources";
-import { Arrow } from "./Arrow";
+import { PillButton } from "./PillButton";
 
+// Full-width dark band: the BNV10FC section drawing glows behind a centred
+// statement, and the approvals sit underneath as a ruled row.
 export function QualityStory() {
   return (
-    <section className="relative overflow-hidden bg-forest text-white">
-      {/* The BNV10FC section drawing, inverted to white line-work on green. */}
-      <Image
-        src="/images/bis/bnv10fc-section.jpg"
-        alt=""
-        width={690}
-        height={1083}
-        sizes="400px"
-        className="pointer-events-none absolute -bottom-40 left-[-80px] hidden h-[620px] w-auto opacity-40 mix-blend-screen invert lg:block"
-      />
-      <div className="relative mx-auto grid max-w-[1320px] gap-12 px-5 py-20 md:px-10 md:py-28 lg:grid-cols-12">
-        <div className="lg:col-span-4">
-          <p className="text-[14px] font-medium text-brass">Quality</p>
-          <h2 className="mt-3 font-display text-4xl leading-[1.05] font-semibold md:text-5xl">
-            Tested before it leaves us
-          </h2>
-          <p className="mt-5 max-w-sm text-white/70">
-            Every valve is proof tested, typically to 1.5× its rated working
-            pressure, then function and leak tested on oil, water glycol,
-            demineralised water or nitrogen.
-          </p>
-          <Link href="/quality" className="link-arrow mt-6 text-brass">
-            Quality and certification
-            <Arrow />
-          </Link>
-        </div>
-
-        <ul className="grid gap-px self-start overflow-hidden bg-white/12 sm:grid-cols-2 lg:col-span-7 lg:col-start-6">
-          {certifications.map((c) => (
-            <li key={c.code} className="bg-forest p-6 md:p-8">
-              <p className="text-[14px] text-brass tabular-nums">{c.code}</p>
-              <h3 className="mt-3 font-display text-2xl font-semibold">{c.title}</h3>
-              <p className="mt-3 text-[15px] leading-relaxed text-white/60">{c.body}</p>
-            </li>
-          ))}
-        </ul>
+    <section className="relative overflow-hidden bg-black text-white">
+      <div aria-hidden className="pointer-events-none absolute inset-0">
+        <Image
+          src="/images/bis/bnv10fc-section-lines.png"
+          alt=""
+          width={690}
+          height={1083}
+          sizes="900px"
+          className="absolute top-1/2 left-1/2 h-[150%] w-auto max-w-none -translate-x-1/2 -translate-y-1/2 rotate-90 opacity-[0.14]"
+        />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_45%,rgba(54,165,66,0.28),transparent_60%)]" />
+        <div className="absolute inset-0 bg-[linear-gradient(black,transparent_25%,transparent_70%,black)]" />
       </div>
+
+      <div className="relative mx-auto max-w-[1320px] px-5 py-28 text-center md:px-10 md:py-40">
+        <p className="text-[13px] font-medium tracking-[0.08em] text-brass uppercase">Quality</p>
+        <h2 className="display-light mx-auto mt-5 max-w-[14ch] text-[clamp(2.6rem,6vw,5.6rem)]">
+          Approved for the duty
+        </h2>
+        <p className="mx-auto mt-8 max-w-lg text-[17px] leading-relaxed text-white/65">
+          A quality system approved by Bureau Veritas, with approvals for
+          explosive atmospheres, pressure equipment and functional safety
+          across our key ranges.
+        </p>
+        <PillButton href="/quality" tone="white" className="mt-10">
+          Quality and certification
+        </PillButton>
+      </div>
+
+      <ul className="relative mx-auto grid max-w-[1320px] border-t border-white/15 sm:grid-cols-2 lg:grid-cols-4">
+        {certifications.map((c) => (
+          <li
+            key={c.code}
+            className="border-white/15 px-5 py-8 max-lg:border-b sm:odd:border-r md:px-8 lg:border-r lg:last:border-r-0"
+          >
+            <p className="text-[13px] text-brass tabular-nums">{c.code}</p>
+            <h3 className="mt-5 text-xl font-medium">{c.title}</h3>
+            <p className="mt-2 text-[14px] leading-relaxed text-white/55">{c.body}</p>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

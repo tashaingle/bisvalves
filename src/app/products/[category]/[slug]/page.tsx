@@ -59,14 +59,14 @@ export default async function ProductPage({ params }: Props) {
               {cat?.name}
             </Link>
           </nav>
-          <div className="relative mt-6 aspect-square overflow-hidden rounded-2xl bg-[#1c1d1c]">
+          <div className="relative mt-6 aspect-square overflow-hidden rounded-2xl bg-[#f2f3f1]">
             <Image
               src={product.image}
               alt={`${product.name} ${product.code}`}
               fill
               preload
               sizes="(min-width: 1024px) 600px, 100vw"
-              className="object-cover"
+              className="object-contain p-[10%]"
             />
           </div>
         </div>

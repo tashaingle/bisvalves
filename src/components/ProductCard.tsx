@@ -8,13 +8,14 @@ export function ProductCard({ product, label }: { product: Product; label?: stri
       href={`/products/${product.category}/${product.slug}`}
       className="group flex flex-col overflow-hidden rounded-xl border border-rule bg-white transition-colors hover:border-brass-bright"
     >
-      <div className="relative aspect-square overflow-hidden bg-[#1c1d1c]">
+      {/* BiS CAD renders on transparency, from the product datasheets. */}
+      <div className="relative aspect-square overflow-hidden bg-[#f2f3f1]">
         <Image
           src={product.image}
           alt=""
           fill
           sizes="(min-width: 1280px) 400px, (min-width: 640px) 50vw, 100vw"
-          className="object-cover transition duration-700 ease-out group-hover:scale-[1.04]"
+          className="object-contain p-[12%] transition duration-700 ease-out group-hover:scale-[1.04]"
         />
       </div>
       <div className="flex flex-1 flex-col p-5 md:p-6">

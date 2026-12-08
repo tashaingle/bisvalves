@@ -1,6 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
-import { Arrow } from "./Arrow";
+import { PillButton } from "./PillButton";
 
 const stages = [
   { title: "Design", copy: "Our own hydraulics engineers, from small modifications to new valves and manifolds." },
@@ -9,49 +8,53 @@ const stages = [
   { title: "Testing", copy: "Hydraulic proof testing to 1,379 bar, plus hyperbaric and environmental tests." },
 ];
 
+// A pale panel set into the dark page, with a heading split across it.
 export function Heritage() {
   return (
-    <section className="grid bg-white lg:grid-cols-2">
-      <div className="flex items-center justify-center bg-white px-6 pt-12 lg:px-12 lg:py-16">
-        <Image
-          src="/images/bis/3bc25m.webp"
-          alt="CAD render of the BiS 3BC25M solenoid valve"
-          width={1400}
-          height={1194}
-          sizes="(min-width: 1024px) 560px, 100vw"
-          className="h-auto w-full max-w-[560px] drop-shadow-[0_24px_30px_rgba(15,58,30,0.14)]"
-        />
-      </div>
+    <section className="bg-black px-2 md:px-3">
+      <div className="relative overflow-hidden rounded-[14px] bg-[#e8ebe7] text-ink">
+        <div className="mx-auto max-w-[1320px] px-5 pt-16 pb-10 md:px-10 md:pt-24">
+          <h2 className="display-light grid text-[clamp(2.6rem,6vw,5.6rem)]">
+            <span className="text-ink/40">Designed, machined</span>
+            <span className="md:justify-self-end">and tested in Dorset</span>
+          </h2>
 
-      <div className="px-5 py-16 md:px-10 md:py-20 lg:py-20 lg:pr-[max(2.5rem,calc((100vw-1320px)/2+2.5rem))] lg:pl-16 xl:pl-20">
-        <p className="label">Since 1971</p>
-        <h2 className="mt-3 font-display text-4xl leading-[1.05] font-semibold text-ink md:text-5xl">
-          Designed, machined and tested in Dorset
-        </h2>
-        <p className="mt-5 max-w-lg text-night/70">
-          BiS started as Bournemouth Industrial Supplies. Every stage now
-          happens across our two sites near Wimborne, so one team is responsible
-          for a valve from the first drawing to the test certificate.
-        </p>
+          <div className="mt-12 grid items-center gap-10 lg:mt-6 lg:grid-cols-12">
+            <div className="lg:col-span-5">
+              <p className="max-w-md text-[17px] leading-relaxed text-ink/70">
+                BiS started in 1971 as Bournemouth Industrial Supplies. Every
+                stage now happens across our two sites near Wimborne, so one
+                team is responsible for a valve from the first drawing to the
+                test certificate.
+              </p>
+              <PillButton href="/capabilities" className="mt-8">
+                How we work
+              </PillButton>
+            </div>
+            <div className="relative lg:col-span-7">
+              <Image
+                src="/images/bis/bis-valves-group.webp"
+                alt="A selection of BiS stainless steel valves"
+                width={998}
+                height={1500}
+                sizes="(min-width: 1024px) 460px, 90vw"
+                className="mx-auto aspect-[4/5] w-full max-w-[460px] rounded-[12px] object-cover object-[50%_40%] shadow-[0_30px_60px_-20px_rgba(15,26,18,0.35)]"
+              />
+            </div>
+          </div>
+        </div>
 
-        <ol className="mt-10 grid max-w-xl gap-x-8 sm:grid-cols-2">
-          {stages.map((s, i) => (
-            <li key={s.title} className="grid grid-cols-[2rem_1fr] border-t border-rule py-4">
-              <span className="pt-0.5 text-[14px] text-brass-bright tabular-nums">
-                0{i + 1}
-              </span>
-              <div>
-                <p className="font-semibold text-ink">{s.title}</p>
-                <p className="mt-0.5 text-[15px] text-night/60">{s.copy}</p>
-              </div>
+        <ol className="grid border-t border-ink/10 sm:grid-cols-2 lg:grid-cols-4">
+          {stages.map((s) => (
+            <li
+              key={s.title}
+              className="border-ink/10 px-5 py-8 max-lg:border-b sm:odd:border-r md:px-10 lg:border-r lg:last:border-r-0"
+            >
+              <p className="text-2xl font-medium">{s.title}</p>
+              <p className="mt-2 text-[15px] leading-relaxed text-ink/60">{s.copy}</p>
             </li>
           ))}
         </ol>
-
-        <Link href="/capabilities" className="link-arrow mt-6">
-          How we work
-          <Arrow />
-        </Link>
       </div>
     </section>
   );

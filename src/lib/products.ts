@@ -1,3 +1,5 @@
+import { productImages } from "./product-images";
+
 export type Category = {
   slug: string;
   name: string;
@@ -208,6 +210,8 @@ function psiLabel(liquid: number, gas?: number) {
 function p(partial: Omit<Product, "specs"> & { specs?: Product["specs"] }): Product {
   return {
     ...partial,
+    // Real BiS renders from the datasheets, by slug (see product-images.ts).
+    image: productImages[partial.slug] ?? partial.image,
     specs: partial.specs ?? [
       { label: "Model", value: partial.code },
       { label: "Port size", value: partial.port },
@@ -228,7 +232,7 @@ export const products: Product[] = [
     summary: "2-position 3-way direct-acting stainless solenoid for 16 bar gas and liquid.",
     description:
       "The 2/3AS25 is a 2-position 3-way direct-acting stainless steel solenoid valve for pressures to 16 bar with gas and liquid. A balanced design enables normally closed, normally open and selector configurations, an ideal choice for low-pressure pneumatic switching. Low-wattage thrusters include ATEX and IECEx coils, with override and reset options.",
-    image: "/images/solenoid.jpg",
+    image: "/images/bis/products/2-3as25.webp",
     port: "1/4\"",
     pressurePsi: 232,
     pressureLabel: "16 bar",
@@ -247,7 +251,7 @@ export const products: Product[] = [
     summary: "Stainless steel pilot-size solenoid valve for pressures to 10,000 psi.",
     description:
       "Stainless steel pilot-size solenoid valve for pressures to 10,000 psi. Direct-acting construction for low-flow, high-pressure switching with a wide range of thrusters including hazardous-area coils.",
-    image: "/images/solenoid.jpg",
+    image: "/images/bis/products/2-3ds25.webp",
     port: "Pilot",
     pressurePsi: 10000,
     pressureLabel: "10,000 psi",
@@ -266,7 +270,7 @@ export const products: Product[] = [
     summary: "1/4\" soft-seated solenoid to 6,000 psi liquid and 3,500 psi gas.",
     description:
       "1/4\" stainless steel soft-seated solenoid valve for pressures to 6,000 psi with liquid and 3,500 psi with gas. Direct acting, with ATEX/IECEx thrusters, override and reset options.",
-    image: "/images/solenoid.jpg",
+    image: "/images/bis/products/2-3ds25.webp",
     port: "1/4\"",
     pressurePsi: 6000,
     pressureGasPsi: 3500,
@@ -286,7 +290,7 @@ export const products: Product[] = [
     summary: "3/8\" soft-seated solenoid to 6,000 psi liquid and 3,500 psi gas.",
     description:
       "3/8\" ported stainless steel soft-seated solenoid valve for pressures to 6,000 psi with liquid and 3,500 psi with gas.",
-    image: "/images/solenoid.jpg",
+    image: "/images/bis/products/2-3ds25.webp",
     port: "3/8\"",
     pressurePsi: 6000,
     pressureGasPsi: 3500,
@@ -306,7 +310,7 @@ export const products: Product[] = [
     summary: "2-position 3-way normally closed solenoid to 10,000 psi liquid.",
     description:
       "The 2/3DS01 is a 2-position 3-way direct-acting stainless steel solenoid valve for pressures to 10,000 psi with liquid. Configured normally closed, an ideal choice for low-flow, high-pressure switching. Low-wattage thrusters include ATEX and IECEx coils, with override and reset options.",
-    image: "/images/solenoid.jpg",
+    image: "/images/bis/products/2-3ds01.webp",
     port: "Compact",
     pressurePsi: 10000,
     pressureLabel: "10,000 psi liquid",
@@ -325,7 +329,7 @@ export const products: Product[] = [
     summary: "1/4\" externally piloted balanced poppet solenoid to 10,000 psi.",
     description:
       "The 2/3EPS25 is a 1/4\" stainless steel balanced poppet 2-position 3-port externally piloted solenoid valve for pressures to 10,000 psi with liquid. Pilot-operated construction controls higher flow rates using a direct-acting valve as the pilot element.",
-    image: "/images/solenoid.jpg",
+    image: "/images/bis/products/solenoid-overview.webp",
     port: "1/4\"",
     pressurePsi: 10000,
     pressureLabel: "10,000 psi liquid",
@@ -344,7 +348,7 @@ export const products: Product[] = [
     summary: "Subsea solenoid constructions, specified with the engineering team.",
     description:
       "Subsea solenoid valves are offered for wellhead, ESD and ROV systems. Coil, connector and material selections are application-specific. Contact BiS to discuss ambient pressure, fluid and electrical interface.",
-    image: "/images/solenoid.jpg",
+    image: "/images/bis/products/solenoid-valves.webp",
     port: "Application",
     pressurePsi: 10000,
     pressureLabel: "Application rated",
@@ -364,7 +368,7 @@ export const products: Product[] = [
     summary: "1/4\" balanced poppet 2-position 3-port valve to 10,000 psi.",
     description:
       "1/4\" stainless steel balanced poppet 2-position 3-port directional control valve with hydraulic, pneumatic, cam and lever operators, for pressures to 10,000 psi. Actuation is independent of main-line pressure, with a vent chamber between main ports and the pilot system.",
-    image: "/images/directional.jpg",
+    image: "/images/bis/products/3bc25m.webp",
     port: "1/4\"",
     pressurePsi: 10000,
     pressureLabel: "10,000 psi",
@@ -383,7 +387,7 @@ export const products: Product[] = [
     summary: "1/4\" soft-seated 3-port valve to 6,000 psi liquid / 3,500 psi gas.",
     description:
       "1/4\" stainless steel soft-seated balanced poppet 2-position 3-port directional control valve with hydraulic, pneumatic, cam and lever operators.",
-    image: "/images/directional.jpg",
+    image: "/images/bis/products/3bc25m.webp",
     port: "1/4\"",
     pressurePsi: 6000,
     pressureGasPsi: 3500,
@@ -403,7 +407,7 @@ export const products: Product[] = [
     summary: "3/8\" balanced poppet 3-port valve to 10,000 psi.",
     description:
       "3/8\" balanced poppet 2-position 3-port directional control valve with hydraulic, pneumatic, cam and lever operators, for pressures to 10,000 psi.",
-    image: "/images/directional.jpg",
+    image: "/images/bis/products/3bc25m.webp",
     port: "3/8\"",
     pressurePsi: 10000,
     pressureLabel: "10,000 psi",
@@ -422,7 +426,7 @@ export const products: Product[] = [
     summary: "3/8\" soft-seated 3-port valve to 6,000 psi liquid / 3,500 psi gas.",
     description:
       "3/8\" soft-seated balanced poppet 2-position 3-port directional control valve with hydraulic, pneumatic, cam and lever operators.",
-    image: "/images/directional.jpg",
+    image: "/images/bis/products/3bc25m.webp",
     port: "3/8\"",
     pressurePsi: 6000,
     pressureGasPsi: 3500,
@@ -442,7 +446,7 @@ export const products: Product[] = [
     summary: "1/2\" balanced poppet 3-port valve to 10,000 psi.",
     description:
       "1/2\" stainless steel balanced poppet 2-position 3-port directional control valve with hydraulic, pneumatic, cam and lever operators, for pressures to 10,000 psi.",
-    image: "/images/directional.jpg",
+    image: "/images/bis/products/3bc25m.webp",
     port: "1/2\"",
     pressurePsi: 10000,
     pressureLabel: "10,000 psi",
@@ -461,7 +465,7 @@ export const products: Product[] = [
     summary: "1/2\" soft-seated 3-port valve to 6,000 psi liquid / 3,500 psi gas.",
     description:
       "1/2\" stainless steel soft-seated balanced poppet 2-position 3-port directional control valve.",
-    image: "/images/directional.jpg",
+    image: "/images/bis/products/3bc25m.webp",
     port: "1/2\"",
     pressurePsi: 6000,
     pressureGasPsi: 3500,
@@ -481,7 +485,7 @@ export const products: Product[] = [
     summary: "1\" soft-seated 3-port valve to 3,500 psi liquid or gas.",
     description:
       "1\" stainless steel soft-seated balanced poppet 2-position 3-port directional control valve with hydraulic, pneumatic and lever operators, for pressures to 3,500 psi with liquid or gas.",
-    image: "/images/directional.jpg",
+    image: "/images/bis/products/3bc25m.webp",
     port: "1\"",
     pressurePsi: 3500,
     pressureLabel: "3,500 psi liquid or gas",
@@ -500,7 +504,7 @@ export const products: Product[] = [
     summary: "1/4\" 3-position 4-port shear-seal rotary valve to 10,000 psi.",
     description:
       "1/4\" stainless steel 3-position 4-port shear-seal rotary directional control valve for pressures up to 10,000 psi. 90° manual actuation in detented and non-detented configurations, with a range of centre conditions. Threaded, manifold or panel mounting.",
-    image: "/images/directional.jpg",
+    image: "/images/bis/products/4r25.webp",
     port: "1/4\"",
     pressurePsi: 10000,
     pressureLabel: "10,000 psi",
@@ -519,7 +523,7 @@ export const products: Product[] = [
     summary: "3/8\" 3-position 4-port shear-seal rotary valve to 6,000 psi.",
     description:
       "3/8\" stainless steel 3-position 4-port shear-seal rotary directional control valve for pressures up to 6,000 psi.",
-    image: "/images/directional.jpg",
+    image: "/images/bis/products/4r37.webp",
     port: "3/8\"",
     pressurePsi: 6000,
     pressureLabel: "6,000 psi",
@@ -538,7 +542,7 @@ export const products: Product[] = [
     summary: "3/8\" 2-position 4-port valve with pneumatic or LP hydraulic pilot to 10,000 psi.",
     description:
       "3/8\" 2-position 4-port directional control valve with pneumatic or low-pressure hydraulic pilot actuation for pressures up to 10,000 psi.",
-    image: "/images/directional.jpg",
+    image: "/images/bis/products/s-6b37.webp",
     port: "3/8\"",
     pressurePsi: 10000,
     pressureLabel: "10,000 psi",
@@ -557,7 +561,7 @@ export const products: Product[] = [
     summary: "3/8\" soft-seated 4-port valve, pneumatic or LP hydraulic pilot.",
     description:
       "3/8\" 2-position 4-port soft-seated directional control valve with pneumatic or low-pressure hydraulic pilot actuation for pressures up to 6,000 psi liquid or 3,500 psi gas.",
-    image: "/images/directional.jpg",
+    image: "/images/bis/products/s-6b37-g.webp",
     port: "3/8\"",
     pressurePsi: 6000,
     pressureGasPsi: 3500,
@@ -577,7 +581,7 @@ export const products: Product[] = [
     summary: "3/8\" 2-position 4-port valve with hydraulic pilot to 10,000 psi.",
     description:
       "3/8\" 2-position 4-port directional control valve with hydraulic pilot for pressures up to 10,000 psi.",
-    image: "/images/directional.jpg",
+    image: "/images/bis/products/s-6b37.webp",
     port: "3/8\"",
     pressurePsi: 10000,
     pressureLabel: "10,000 psi",
@@ -596,7 +600,7 @@ export const products: Product[] = [
     summary: "3/8\" soft-seated 4-port valve with hydraulic pilot.",
     description:
       "3/8\" 2-position 4-port soft-seated directional control valve with hydraulic pilot actuation for pressures up to 6,000 psi liquid or 3,500 psi gas.",
-    image: "/images/directional.jpg",
+    image: "/images/bis/products/s-6b37-g.webp",
     port: "3/8\"",
     pressurePsi: 6000,
     pressureGasPsi: 3500,
@@ -617,7 +621,7 @@ export const products: Product[] = [
     summary: "Cartridge-style stop valve with T-bar handle and tight shut-off.",
     description:
       "The BNV10FC-TB is a cartridge-style stop valve. It provides tight shut-off when closed via a T-bar handle. Coarse adjustment allows fast operation. The valve may be used with the same functionality in either direction.",
-    image: "/images/stop-metering.jpg",
+    image: "/images/bis/products/bnv10fc.webp",
     port: "Cartridge",
     pressurePsi: 10000,
     pressureLabel: "Application rated",
@@ -636,7 +640,7 @@ export const products: Product[] = [
     summary: "1/4\" stop valve with knurled handwheel and tight shut-off.",
     description:
       "The BNV25 is a 1/4\" nominal bore stop valve. It provides tight shut-off when closed via the knurled handwheel. Coarse adjustment allows fast operation. Marked with a preferred flow direction but equally functional in reverse.",
-    image: "/images/stop-metering.jpg",
+    image: "/images/bis/products/bnv25.webp",
     port: "1/4\"",
     pressurePsi: 10000,
     pressureGasPsi: 6000,
@@ -656,7 +660,7 @@ export const products: Product[] = [
     summary: "1/4\" soft-seated stop valve for liquid or gas.",
     description:
       "The BNV25-G is a 1/4\" nominal bore stop valve with a knurled handwheel. Soft seated for liquid or gas. Uni-directional service only.",
-    image: "/images/stop-metering.jpg",
+    image: "/images/bis/products/bnv25-g.webp",
     port: "1/4\"",
     pressurePsi: 10000,
     pressureLabel: "Soft seated, liquid or gas",
@@ -675,7 +679,7 @@ export const products: Product[] = [
     summary: "1/4\" stop valve with T-bar handle.",
     description:
       "The BNV25-TB is a 1/4\" nominal bore stop valve. Tight shut-off via a T-bar handle. Coarse adjustment for fast operation.",
-    image: "/images/stop-metering.jpg",
+    image: "/images/bis/products/bnv25-tb.webp",
     port: "1/4\"",
     pressurePsi: 10000,
     pressureGasPsi: 6000,
@@ -695,7 +699,7 @@ export const products: Product[] = [
     summary: "3/8\" stainless stop valve to 10,000 psi liquid / 6,000 psi gas.",
     description:
       "3/8\" stainless steel stop (shut-off) valve for pressures up to 10,000 psi with liquids and 6,000 psi with gas.",
-    image: "/images/stop-metering.jpg",
+    image: "/images/bis/products/bnv25.webp",
     port: "3/8\"",
     pressurePsi: 10000,
     pressureGasPsi: 6000,
@@ -715,7 +719,7 @@ export const products: Product[] = [
     summary: "1/2\" stop valve with knurled handwheel and extension bars.",
     description:
       "The BNV50 is a 1/2\" nominal bore stop valve. Tight shut-off via the knurled handwheel with extension bars. Coarse adjustment for fast operation.",
-    image: "/images/stop-metering.jpg",
+    image: "/images/bis/products/bnv50.webp",
     port: "1/2\"",
     pressurePsi: 10000,
     pressureGasPsi: 6000,
@@ -735,7 +739,7 @@ export const products: Product[] = [
     summary: "1/2\" soft-seated stop valve for liquid or gas.",
     description:
       "The BNV50-G is a 1/2\" nominal bore soft-seated stop valve for liquid or gas. Uni-directional service only.",
-    image: "/images/stop-metering.jpg",
+    image: "/images/bis/products/bnv50-g.webp",
     port: "1/2\"",
     pressurePsi: 10000,
     pressureLabel: "Soft seated, liquid or gas",
@@ -754,7 +758,7 @@ export const products: Product[] = [
     summary: "3/4\" stainless stop valve to 10,000 psi liquid / 6,000 psi gas.",
     description:
       "3/4\" stainless steel stop (shut-off) valve for pressures up to 10,000 psi with liquids and 6,000 psi with gas.",
-    image: "/images/stop-metering.jpg",
+    image: "/images/bis/products/bnv50.webp",
     port: "3/4\"",
     pressurePsi: 10000,
     pressureGasPsi: 6000,
@@ -774,7 +778,7 @@ export const products: Product[] = [
     summary: "1/4\" OD tube medium-pressure stop valve for pressure testing.",
     description:
       "The BNV44AE is a 1/4\" OD tube medium-pressure ported stop valve with T-bar handle. Elastomeric stem seal design allows long-term use without packing adjustment. Minimised backlash, particularly suited to pressure testing.",
-    image: "/images/stop-metering.jpg",
+    image: "/images/bis/products/bnv44-ae.webp",
     port: "1/4\" OD tube",
     pressurePsi: 20000,
     pressureLabel: "Medium pressure tube",
@@ -793,7 +797,7 @@ export const products: Product[] = [
     summary: "3/8\" OD tube medium-pressure stop valve.",
     description:
       "The BNV56AE is a 3/8\" OD tube medium-pressure ported stop valve with T-bar handle. Elastomeric stem seal and minimised backlash for pressure testing duty.",
-    image: "/images/stop-metering.jpg",
+    image: "/images/bis/products/bnv56ae.webp",
     port: "3/8\" OD tube",
     pressurePsi: 20000,
     pressureLabel: "Medium pressure tube",
@@ -812,7 +816,7 @@ export const products: Product[] = [
     summary: "9/16\" OD tube medium-pressure stop valve.",
     description:
       "The BNV81AE is a 9/16\" OD tube medium-pressure ported stop valve with T-bar handle. Elastomeric stem seal for long-term use without packing adjustment.",
-    image: "/images/stop-metering.jpg",
+    image: "/images/bis/products/bnv81ae.webp",
     port: "9/16\" OD tube",
     pressurePsi: 20000,
     pressureLabel: "Medium pressure tube",
@@ -831,7 +835,7 @@ export const products: Product[] = [
     summary: "1/4\" inline fine-flow metering to 8,000 psi liquid / 4,000 psi gas.",
     description:
       "1/4\" stainless steel inline fine-flow metering valve for pressures up to 8,000 psi with liquid and 4,000 psi with gas. Micrometer-style adjustment.",
-    image: "/images/stop-metering.jpg",
+    image: "/images/bis/products/mf25.webp",
     port: "1/4\"",
     pressurePsi: 8000,
     pressureGasPsi: 4000,
@@ -851,7 +855,7 @@ export const products: Product[] = [
     summary: "1/4\" micrometer metering valve. Not intended for tight shut-off.",
     description:
       "The FMF25 is a 1/4\" nominal bore fine-flow metering valve, adjustable via a micrometer-style handle. May be used in reverse for bi-directional cylinder speed control. Not intended to provide tight shut-off when closed.",
-    image: "/images/stop-metering.jpg",
+    image: "/images/bis/products/fmf25.webp",
     port: "1/4\"",
     pressurePsi: 8000,
     pressureGasPsi: 4000,
@@ -871,7 +875,7 @@ export const products: Product[] = [
     summary: "Very fine micrometer metering for precise speed control.",
     description:
       "The VFMF25 is a very fine-flow metering valve, adjustable via a micrometer-style handle. Not intended to provide tight shut-off when closed.",
-    image: "/images/stop-metering.jpg",
+    image: "/images/bis/products/vfmf25.webp",
     port: "1/4\"",
     pressurePsi: 8000,
     pressureLabel: "Fine metering",
@@ -890,7 +894,7 @@ export const products: Product[] = [
     summary: "3/8\" inline fine-flow metering to 8,000 psi liquid / 4,000 psi gas.",
     description:
       "3/8\" stainless steel inline fine-flow metering valve for pressures up to 8,000 psi with liquid and 4,000 psi with gas.",
-    image: "/images/stop-metering.jpg",
+    image: "/images/bis/products/mf37.webp",
     port: "3/8\"",
     pressurePsi: 8000,
     pressureGasPsi: 4000,
@@ -910,7 +914,7 @@ export const products: Product[] = [
     summary: "1/2\" inline fine-flow metering to 8,000 psi liquid / 4,000 psi gas.",
     description:
       "1/2\" stainless steel inline fine-flow metering valve for pressures up to 8,000 psi with liquid and 4,000 psi with gas.",
-    image: "/images/stop-metering.jpg",
+    image: "/images/bis/products/mf50.webp",
     port: "1/2\"",
     pressurePsi: 8000,
     pressureGasPsi: 4000,
@@ -930,7 +934,7 @@ export const products: Product[] = [
     summary: "3/4\" inline fine-flow metering to 8,000 psi liquid / 4,000 psi gas.",
     description:
       "3/4\" stainless steel inline fine-flow metering valve for pressures up to 8,000 psi with liquid and 4,000 psi with gas.",
-    image: "/images/stop-metering.jpg",
+    image: "/images/bis/products/mf75.webp",
     port: "3/4\"",
     pressurePsi: 8000,
     pressureGasPsi: 4000,
@@ -950,7 +954,7 @@ export const products: Product[] = [
     summary: "1\" inline fine-flow metering to 8,000 psi liquid / 4,000 psi gas.",
     description:
       "1\" stainless steel inline fine-flow metering valve for pressures up to 8,000 psi with liquid and 4,000 psi with gas.",
-    image: "/images/stop-metering.jpg",
+    image: "/images/bis/products/mf100.webp",
     port: "1\"",
     pressurePsi: 8000,
     pressureGasPsi: 4000,
@@ -970,7 +974,7 @@ export const products: Product[] = [
     summary: "1/4\" metering with reverse free-flow check.",
     description:
       "1/4\" stainless steel fine-flow metering valve with reverse free-flow check for pressures up to 8,000 psi with liquid and 4,000 psi with gas.",
-    image: "/images/stop-metering.jpg",
+    image: "/images/bis/products/cmf25.webp",
     port: "1/4\"",
     pressurePsi: 8000,
     pressureGasPsi: 4000,
@@ -990,7 +994,7 @@ export const products: Product[] = [
     summary: "3/8\" metering with reverse free-flow check.",
     description:
       "3/8\" stainless steel fine-flow metering valve with reverse free-flow check for pressures up to 8,000 psi with liquid and 4,000 psi with gas.",
-    image: "/images/stop-metering.jpg",
+    image: "/images/bis/products/cmf37.webp",
     port: "3/8\"",
     pressurePsi: 8000,
     pressureGasPsi: 4000,
@@ -1010,7 +1014,7 @@ export const products: Product[] = [
     summary: "1/2\" metering with reverse free-flow check to 6,000 psi.",
     description:
       "1/2\" stainless steel fine-flow metering valve with reverse free-flow check for pressures up to 6,000 psi with liquid and 3,000 psi with gas.",
-    image: "/images/stop-metering.jpg",
+    image: "/images/bis/products/cmf50.webp",
     port: "1/2\"",
     pressurePsi: 6000,
     pressureGasPsi: 3000,
@@ -1030,7 +1034,7 @@ export const products: Product[] = [
     summary: "3/4\" metering with reverse free-flow check to 6,000 psi.",
     description:
       "3/4\" stainless steel fine-flow metering valve with reverse free-flow check for pressures up to 6,000 psi with liquid and 3,000 psi with gas.",
-    image: "/images/stop-metering.jpg",
+    image: "/images/bis/products/cmf75.webp",
     port: "3/4\"",
     pressurePsi: 6000,
     pressureGasPsi: 3000,
@@ -1050,7 +1054,7 @@ export const products: Product[] = [
     summary: "1\" metering with reverse free-flow check to 6,000 psi.",
     description:
       "1\" stainless steel fine-flow metering valve with reverse free-flow check for pressures up to 6,000 psi with liquid and 3,000 psi with gas.",
-    image: "/images/stop-metering.jpg",
+    image: "/images/bis/products/cmf100.webp",
     port: "1\"",
     pressurePsi: 6000,
     pressureGasPsi: 3000,
@@ -1070,7 +1074,7 @@ export const products: Product[] = [
     summary: "1/4\" inline metering with reverse free-flow check to 8,000 psi.",
     description:
       "1/4\" stainless steel inline metering valve with reverse free-flow check for pressures up to 8,000 psi.",
-    image: "/images/stop-metering.jpg",
+    image: "/images/bis/products/imc25.webp",
     port: "1/4\"",
     pressurePsi: 8000,
     pressureLabel: "8,000 psi",
@@ -1089,7 +1093,7 @@ export const products: Product[] = [
     summary: "3/8\" inline metering with reverse free-flow check to 8,000 psi.",
     description:
       "3/8\" stainless steel inline metering valve with reverse free-flow check for pressures up to 8,000 psi.",
-    image: "/images/stop-metering.jpg",
+    image: "/images/bis/products/imc37.webp",
     port: "3/8\"",
     pressurePsi: 8000,
     pressureLabel: "8,000 psi",
@@ -1108,7 +1112,7 @@ export const products: Product[] = [
     summary: "1/2\" inline metering with reverse free-flow check to 8,000 psi.",
     description:
       "1/2\" stainless steel inline metering valve with reverse free-flow check for pressures up to 8,000 psi.",
-    image: "/images/stop-metering.jpg",
+    image: "/images/bis/products/imc50.webp",
     port: "1/2\"",
     pressurePsi: 8000,
     pressureLabel: "8,000 psi",
@@ -1127,7 +1131,7 @@ export const products: Product[] = [
     summary: "1/2\" regulator holding flow independent of pressure drop, to 10,000 psi.",
     description:
       "1/2\" stainless steel pressure-compensated flow regulator to maintain flow rate independently of pressure drop, for pressures up to 10,000 psi.",
-    image: "/images/stop-metering.jpg",
+    image: "/images/bis/products/pcfr50.webp",
     port: "1/2\"",
     pressurePsi: 10000,
     pressureLabel: "10,000 psi",
@@ -1146,7 +1150,7 @@ export const products: Product[] = [
     summary: "3/8\" regulator holding flow independent of pressure drop, to 10,000 psi.",
     description:
       "3/8\" stainless steel pressure-compensated flow regulator to maintain flow rate independently of pressure drop, for pressures up to 10,000 psi.",
-    image: "/images/stop-metering.jpg",
+    image: "/images/bis/products/pcfr50.webp",
     port: "3/8\"",
     pressurePsi: 10000,
     pressureLabel: "10,000 psi",
@@ -1195,7 +1199,7 @@ export const products: Product[] = [
     summary: "1/4\" check valve to 12,000 psi liquid / 6,000 psi gas.",
     description:
       "1/4\" stainless steel check valve for pressures up to 12,000 psi with liquid and 6,000 psi with gas.",
-    image: "/images/check.jpg",
+    image: "/images/bis/products/nr25-12k.webp",
     port: "1/4\"",
     pressurePsi: 12000,
     pressureGasPsi: 6000,
@@ -1215,7 +1219,7 @@ export const products: Product[] = [
     summary: "1/4\" check valve to 20,000 psi liquid / 10,000 psi gas.",
     description:
       "1/4\" stainless steel check valve for pressures up to 20,000 psi with liquid and 10,000 psi with gas.",
-    image: "/images/check.jpg",
+    image: "/images/bis/products/nr25-20k.webp",
     port: "1/4\"",
     pressurePsi: 20000,
     pressureGasPsi: 10000,
@@ -1235,7 +1239,7 @@ export const products: Product[] = [
     summary: "3/8\" check valve to 12,000 psi liquid / 6,000 psi gas.",
     description:
       "3/8\" stainless steel check valve for pressures up to 12,000 psi with liquid and 6,000 psi with gas.",
-    image: "/images/check.jpg",
+    image: "/images/bis/products/nr37.webp",
     port: "3/8\"",
     pressurePsi: 12000,
     pressureGasPsi: 6000,
@@ -1255,7 +1259,7 @@ export const products: Product[] = [
     summary: "1/2\" check valve to 12,000 psi liquid / 6,000 psi gas.",
     description:
       "1/2\" stainless steel check valve for pressures up to 12,000 psi with liquid and 6,000 psi with gas.",
-    image: "/images/check.jpg",
+    image: "/images/bis/products/nr50-12k.webp",
     port: "1/2\"",
     pressurePsi: 12000,
     pressureGasPsi: 6000,
@@ -1275,7 +1279,7 @@ export const products: Product[] = [
     summary: "1/2\" check valve to 20,000 psi liquid / 10,000 psi gas.",
     description:
       "1/2\" stainless steel check valve for pressures up to 20,000 psi with liquid and 10,000 psi with gas.",
-    image: "/images/check.jpg",
+    image: "/images/bis/products/nr50-20k.webp",
     port: "1/2\"",
     pressurePsi: 20000,
     pressureGasPsi: 10000,
@@ -1295,7 +1299,7 @@ export const products: Product[] = [
     summary: "1/2\" manifold-mounted check to 6,000 psi liquid / 4,000 psi gas.",
     description:
       "1/2\" stainless steel check valve for manifold mounting for pressures up to 6,000 psi with liquid and 4,000 psi with gas.",
-    image: "/images/check.jpg",
+    image: "/images/bis/products/nr50m.webp",
     port: "1/2\"",
     pressurePsi: 6000,
     pressureGasPsi: 4000,
@@ -1315,7 +1319,7 @@ export const products: Product[] = [
     summary: "3/4\" check valve to 12,000 psi liquid / 6,000 psi gas.",
     description:
       "3/4\" stainless steel check valve for pressures up to 12,000 psi with liquid and 6,000 psi with gas.",
-    image: "/images/check.jpg",
+    image: "/images/bis/products/nr75.webp",
     port: "3/4\"",
     pressurePsi: 12000,
     pressureGasPsi: 6000,
@@ -1335,7 +1339,7 @@ export const products: Product[] = [
     summary: "1\" check valve to 9,000 psi liquid / 4,000 psi gas.",
     description:
       "1\" stainless steel check valve for pressures up to 9,000 psi with liquid and 4,000 psi with gas.",
-    image: "/images/check.jpg",
+    image: "/images/bis/products/nr100.webp",
     port: "1\"",
     pressurePsi: 9000,
     pressureGasPsi: 4000,
@@ -1355,7 +1359,7 @@ export const products: Product[] = [
     summary: "2\" check valve to 3,800 psi liquid / 3,000 psi gas.",
     description:
       "2\" stainless steel check valve for pressures up to 3,800 psi with liquid and 3,000 psi with gas.",
-    image: "/images/check.jpg",
+    image: "/images/bis/products/nr200.webp",
     port: "2\"",
     pressurePsi: 3800,
     pressureGasPsi: 3000,
@@ -1402,7 +1406,7 @@ export const products: Product[] = [
     summary: "Stainless vent-to-atmosphere cartridge check valve.",
     description:
       "Stainless steel vent-to-atmosphere style cartridge check valve.",
-    image: "/images/check.jpg",
+    image: "/images/bis/products/cv25.webp",
     port: "Cartridge",
     pressurePsi: 6000,
     pressureLabel: "Vent to atmosphere",
@@ -1421,7 +1425,7 @@ export const products: Product[] = [
     summary: "1/4\" check with integral reverse thermal relief.",
     description:
       "The YV25 is a ¼\" nominal bore check valve with integral reverse thermal relief. It allows flow in one direction and blocks the opposite unless a preset pressure differential is exceeded, typically used where trapped volume is subject to thermal expansion. Not classed as a PED safety accessory; suitable only where inlet-side volume can accept relieved fluid.",
-    image: "/images/check.jpg",
+    image: "/images/bis/products/yv25.webp",
     port: "1/4\"",
     pressurePsi: 10000,
     pressureLabel: "Thermal relief check",
@@ -1440,7 +1444,7 @@ export const products: Product[] = [
     summary: "1/4\" shuttle valve to 10,000 psi, selects the higher of two pressures.",
     description:
       "1/4\" stainless steel shuttle valve for pressures up to 10,000 psi. Selects the higher of two pressures, a function often used when redundancy of pilot systems is required.",
-    image: "/images/check.jpg",
+    image: "/images/bis/products/sv25.webp",
     port: "1/4\"",
     pressurePsi: 10000,
     pressureLabel: "10,000 psi",
@@ -1459,7 +1463,7 @@ export const products: Product[] = [
     summary: "1/4\" cartridge shuttle valve to 4,000 psi.",
     description:
       "1/4\" stainless steel cartridge-style shuttle valve for pressures up to 4,000 psi.",
-    image: "/images/check.jpg",
+    image: "/images/bis/products/sv25c.webp",
     port: "1/4\"",
     pressurePsi: 4000,
     pressureLabel: "4,000 psi",
@@ -1478,7 +1482,7 @@ export const products: Product[] = [
     summary: "1/2\" shuttle with sealed poppet, virtually zero leakage on liquid and gas.",
     description:
       "The SV50 is a 1/2\" nominal bore shuttle valve. It senses the higher of two pressures and sends this pressure to the outlet. Sealed poppet technology gives virtually zero leakage with liquids and gases.",
-    image: "/images/check.jpg",
+    image: "/images/bis/products/sv50.webp",
     port: "1/2\"",
     pressurePsi: 8000,
     pressureLabel: "Sealed poppet shuttle",
@@ -1575,7 +1579,7 @@ export const products: Product[] = [
     summary: "1/4\" cartridge safety relief for low set pressures. PED Cat. IV.",
     description:
       "1/4\" stainless steel cartridge-style safety relief valve for incorporation into manifolds where low set pressures are required. Approved as a Safety Accessory to Category IV of PED 2014/68/EU.",
-    image: "/images/relief.jpg",
+    image: "/images/bis/products/ts25c.webp",
     port: "1/4\"",
     pressurePsi: 580,
     pressureLabel: "Low set, cartridge",
@@ -1625,7 +1629,7 @@ export const products: Product[] = [
     summary: "1/4\" cartridge relief to 15,000 psi. PED Cat. IV.",
     description:
       "1/4\" stainless steel cartridge-style relief valve for pressures up to 15,000 psi. Approved as a Safety Accessory to Category IV of PED 2014/68/EU.",
-    image: "/images/relief.jpg",
+    image: "/images/bis/products/rl25c.webp",
     port: "1/4\"",
     pressurePsi: 15000,
     pressureLabel: "15,000 psi",
@@ -1644,7 +1648,7 @@ export const products: Product[] = [
     summary: "1/4\" manifold-mounted relief to 15,000 psi. PED Cat. IV.",
     description:
       "1/4\" stainless steel manifold-mounted relief valve for pressures up to 15,000 psi. Approved as a Safety Accessory to Category IV of PED 2014/68/EU.",
-    image: "/images/relief.jpg",
+    image: "/images/bis/products/rl25m.webp",
     port: "1/4\"",
     pressurePsi: 15000,
     pressureLabel: "15,000 psi",
@@ -1663,7 +1667,7 @@ export const products: Product[] = [
     summary: "1/2\" manifold-mounted relief to 15,000 psi. PED Cat. IV.",
     description:
       "1/2\" stainless steel manifold-mounted relief valve for pressures up to 15,000 psi. Approved as a Safety Accessory to Category IV of PED 2014/68/EU.",
-    image: "/images/relief.jpg",
+    image: "/images/bis/products/rl50m.webp",
     port: "1/2\"",
     pressurePsi: 15000,
     pressureLabel: "15,000 psi",
@@ -1682,7 +1686,7 @@ export const products: Product[] = [
     summary: "3/4\" cartridge relief to 6,000 psi. PED Cat. IV.",
     description:
       "3/4\" stainless steel cartridge-style relief valve for pressures up to 6,000 psi. Approved as a Safety Accessory to Category IV of PED 2014/68/EU.",
-    image: "/images/relief.jpg",
+    image: "/images/bis/products/prv75c.webp",
     port: "3/4\"",
     pressurePsi: 6000,
     pressureLabel: "6,000 psi",
@@ -1702,7 +1706,7 @@ export const products: Product[] = [
     summary: "Low-pressure pilot switch from a sensed pressure up to 6,000 psi.",
     description:
       "Sensing valve providing a low-pressure pilot signal switch, dependent on a separate sensed pressure of up to 6,000 psi. Used to send a pilot pressure to actuate another valve when a second service rises or falls beyond a pre-determined pressure.",
-    image: "/images/pressure-sensing.jpg",
+    image: "/images/bis/products/3sv25.webp",
     port: "1/4\" / 3/8\"",
     pressurePsi: 6000,
     pressureLabel: "6,000 psi sensed",
@@ -1721,7 +1725,7 @@ export const products: Product[] = [
     summary: "Low-pressure pilot switch from a sensed pressure up to 6,000 psi.",
     description:
       "Sensing valve providing a low-pressure pilot signal switch, dependent on a separate sensed pressure of up to 6,000 psi.",
-    image: "/images/pressure-sensing.jpg",
+    image: "/images/bis/products/3sv25.webp",
     port: "1/4\" / 1/2\"",
     pressurePsi: 6000,
     pressureLabel: "6,000 psi sensed",
@@ -1741,7 +1745,7 @@ export const products: Product[] = [
     summary: "Circuit packaged into a 316 stainless block for topside or subsea.",
     description:
       "BiS designs and manufactures bespoke manifold solutions for topside and subsea. Typically 316 stainless. Starting from a customer's circuit diagram, the engineering team packages the circuit using valves from the BiS range. Compact, fewer leak points, faster installation, and valves can be serviced without disturbing pipework.",
-    image: "/images/manifold.jpg",
+    image: "/images/bis/products/manifolds-bis.webp",
     port: "As specified",
     pressurePsi: 10000,
     pressureLabel: "Application rated",
@@ -1760,7 +1764,7 @@ export const products: Product[] = [
     summary: "Application-led valves in stainless, super duplex, Monel, Inconel, Hastelloy or titanium.",
     description:
       "Standard catalogue products are a small proportion of total supply. With over 50 years in specialist markets, a suitable product is often available from the back catalogue. When none exists, the engineering team designs the valve for the fluid, pressure, ambient conditions and envelope, including MR0175 / ISO 15156 sour service.",
-    image: "/images/bespoke.jpg",
+    image: "/images/bis/products/bespoke.webp",
     port: "As specified",
     pressurePsi: 20000,
     pressureLabel: "To 20,000 psi",
@@ -1868,7 +1872,7 @@ export const products: Product[] = [
     summary: "1/2\" filter with easy-replacement element and blockage indicator.",
     description:
       "1/2\" stainless steel inline valve-protection filter with easy-replacement element and blockage indicator for pressures up to 8,000 psi with liquid and 4,000 psi with gas.",
-    image: "/images/filter.jpg",
+    image: "/images/bis/products/ef50-dp.webp",
     port: "1/2\"",
     pressurePsi: 8000,
     pressureGasPsi: 4000,
@@ -1888,7 +1892,7 @@ export const products: Product[] = [
     summary: "1/2\" simplex main-line high-pressure filter to 6,000 psi.",
     description:
       "1/2\" stainless steel simplex main-line high-pressure filter for use up to 6,000 psi.",
-    image: "/images/filter.jpg",
+    image: "/images/bis/products/simplex-filter.webp",
     port: "1/2\"",
     pressurePsi: 6000,
     pressureLabel: "6,000 psi",
@@ -1907,7 +1911,7 @@ export const products: Product[] = [
     summary: "1/2\" duplex main-line filter with on-line switching to 6,000 psi.",
     description:
       "1/2\" stainless steel duplex main-line high-pressure filter for use up to 6,000 psi, with manual switching between filters to allow servicing without downtime.",
-    image: "/images/filter.jpg",
+    image: "/images/bis/products/df50.webp",
     port: "1/2\"",
     pressurePsi: 6000,
     pressureLabel: "6,000 psi",
@@ -1927,7 +1931,7 @@ export const products: Product[] = [
     summary: "High-pressure radial piston pump to 12,000 psi.",
     description:
       "Mild steel high-pressure radial piston pump for pressures up to 12,000 psi. Designed primarily for mineral oil, with limited use on water glycols.",
-    image: "/images/high-pressure.jpg",
+    image: "/images/bis/products/260pr.webp",
     port: "Pump",
     pressurePsi: 12000,
     pressureLabel: "12,000 psi",
@@ -1946,7 +1950,7 @@ export const products: Product[] = [
     summary: "High-pressure radial piston pump to 12,000 psi.",
     description:
       "Mild steel high-pressure radial piston pump for pressures up to 12,000 psi. Designed primarily for mineral oil, with limited use on water glycols.",
-    image: "/images/high-pressure.jpg",
+    image: "/images/bis/products/520pr.webp",
     port: "Pump",
     pressurePsi: 12000,
     pressureLabel: "12,000 psi",
@@ -2008,7 +2012,7 @@ export const products: Product[] = [
     summary: "Detented lever actuator for BiS valve types.",
     description:
       "Stainless steel detented lever actuator for use with various actuated valve types.",
-    image: "/images/actuator.jpg",
+    image: "/images/bis/products/l-and-dl.webp",
     port: "Actuator",
     pressurePsi: 0,
     pressureLabel: "Manual",
@@ -2027,7 +2031,7 @@ export const products: Product[] = [
     summary: "Non-detented deadman's lever actuator.",
     description:
       "Stainless steel non-detented deadman's lever actuator for use with various actuated valve types.",
-    image: "/images/actuator.jpg",
+    image: "/images/bis/products/l-and-dl.webp",
     port: "Actuator",
     pressurePsi: 0,
     pressureLabel: "Manual",
@@ -2046,7 +2050,7 @@ export const products: Product[] = [
     summary: "Stainless cam roller actuator.",
     description:
       "Stainless steel cam roller actuator for use with various actuated valve types.",
-    image: "/images/actuator.jpg",
+    image: "/images/bis/products/c0.webp",
     port: "Actuator",
     pressurePsi: 0,
     pressureLabel: "Mechanical",
@@ -2065,7 +2069,7 @@ export const products: Product[] = [
     summary: "Stainless cam pin actuator.",
     description:
       "Stainless steel cam pin actuator for use with various actuated valve types.",
-    image: "/images/actuator.jpg",
+    image: "/images/bis/products/c1.webp",
     port: "Actuator",
     pressurePsi: 0,
     pressureLabel: "Mechanical",
@@ -2084,7 +2088,7 @@ export const products: Product[] = [
     summary: "ATEX flameproof Ex d hazardous-area solenoid thruster.",
     description:
       "Stainless steel ATEX-approved flameproof EEx d hazardous-area solenoid thruster for use with various solenoid valve types.",
-    image: "/images/solenoid.jpg",
+    image: "/images/bis/products/stex1.webp",
     port: "Coil",
     pressurePsi: 0,
     pressureLabel: "ATEX Ex d",
@@ -2103,7 +2107,7 @@ export const products: Product[] = [
     summary: "Solenoid thruster for subsea solenoid valve types.",
     description:
       "Stainless steel solenoid thruster for use with subsea solenoid valve types.",
-    image: "/images/solenoid.jpg",
+    image: "/images/bis/products/sw.webp",
     port: "Coil",
     pressurePsi: 0,
     pressureLabel: "Subsea",
@@ -2122,7 +2126,7 @@ export const products: Product[] = [
     summary: "Hirschmann DIN 43650 connector solenoid thruster.",
     description:
       "Stainless steel solenoid thruster with Hirschmann-style DIN 43650 connector for use with various solenoid valve types.",
-    image: "/images/solenoid.jpg",
+    image: "/images/bis/products/hc.webp",
     port: "Coil",
     pressurePsi: 0,
     pressureLabel: "DIN 43650",
@@ -2141,7 +2145,7 @@ export const products: Product[] = [
     summary: "Kopex conduit connector solenoid thruster.",
     description:
       "Stainless steel solenoid thruster with Kopex-style conduit connector for use with various solenoid valve types.",
-    image: "/images/solenoid.jpg",
+    image: "/images/bis/products/kc.webp",
     port: "Coil",
     pressurePsi: 0,
     pressureLabel: "Conduit",
@@ -2161,7 +2165,7 @@ export const products: Product[] = [
     summary: "1/8\" POC with pneumatic or LP hydraulic pilot to 4,000 psi.",
     description:
       "1/8\" stainless steel pilot-operated check valve with pneumatic or low-pressure hydraulic pilot for pressures up to 4,000 psi with liquid and gas.",
-    image: "/images/check.jpg",
+    image: "/images/bis/products/pilot-operated-check.webp",
     port: "1/8\"",
     pressurePsi: 4000,
     pressureLabel: "4,000 psi",
@@ -2180,7 +2184,7 @@ export const products: Product[] = [
     summary: "3/8\" POC to 20,000 psi liquid / 5,000 psi gas.",
     description:
       "3/8\" stainless steel pilot-operated check valve, available with pneumatic and hydraulic pilot or lever actuation, for pressures up to 20,000 psi with liquid and 5,000 psi with gas.",
-    image: "/images/check.jpg",
+    image: "/images/bis/products/v1-37.webp",
     port: "3/8\"",
     pressurePsi: 20000,
     pressureGasPsi: 5000,
@@ -2200,7 +2204,7 @@ export const products: Product[] = [
     summary: "1/2\" 2-position 2-port decompression check to 20,000 psi.",
     description:
       "1/2\" 2-position 2-port pilot-operated decompression check valve for pressures up to 20,000 psi. Decays high pressure gently before allowing the valve to fully open.",
-    image: "/images/check.jpg",
+    image: "/images/bis/products/m1-50.webp",
     port: "1/2\"",
     pressurePsi: 20000,
     pressureLabel: "20,000 psi",
@@ -2219,7 +2223,7 @@ export const products: Product[] = [
     summary: "1/2\" unloader, pneumatic/LP pilot, lever, push-button or remote vent.",
     description:
       "1/2\" unloader valve, actuated by pneumatic or low-pressure pilot, lever or push button, or remotely by venting a valve on the auxiliary line.",
-    image: "/images/check.jpg",
+    image: "/images/bis/products/ul75-50.webp",
     port: "1/2\"",
     pressurePsi: 12000,
     pressureLabel: "Unloader",
@@ -2238,7 +2242,7 @@ export const products: Product[] = [
     summary: "3/4\" unloader with multiple actuation methods.",
     description:
       "3/4\" unloader valve, actuated by pneumatic or low-pressure pilot, lever or push button, or remotely by venting a valve on the auxiliary line.",
-    image: "/images/check.jpg",
+    image: "/images/bis/products/ul75-50.webp",
     port: "3/4\"",
     pressurePsi: 12000,
     pressureLabel: "Unloader",
@@ -2257,7 +2261,7 @@ export const products: Product[] = [
     summary: "1/2\" POC with pneumatic, hydraulic and lever actuators to 12,000 psi.",
     description:
       "1/2\" stainless steel pilot-operated check valve with pneumatic, hydraulic pilot and lever actuators for pressures up to 12,000 psi.",
-    image: "/images/check.jpg",
+    image: "/images/bis/products/ms75.webp",
     port: "1/2\"",
     pressurePsi: 12000,
     pressureLabel: "12,000 psi",
@@ -2276,7 +2280,7 @@ export const products: Product[] = [
     summary: "3/4\" POC with pneumatic, hydraulic and lever actuators to 12,000 psi.",
     description:
       "3/4\" stainless steel pilot-operated check valve with pneumatic, hydraulic pilot and lever actuators for pressures up to 12,000 psi.",
-    image: "/images/check.jpg",
+    image: "/images/bis/products/ms75.webp",
     port: "3/4\"",
     pressurePsi: 12000,
     pressureLabel: "12,000 psi",
@@ -2295,7 +2299,7 @@ export const products: Product[] = [
     summary: "3/8\" dual POC to 6,000 psi.",
     description:
       "3/8\" stainless steel dual pilot-operated check valve for pressures up to 6,000 psi.",
-    image: "/images/check.jpg",
+    image: "/images/bis/products/2xpc50.webp",
     port: "3/8\"",
     pressurePsi: 6000,
     pressureLabel: "6,000 psi",
@@ -2314,7 +2318,7 @@ export const products: Product[] = [
     summary: "1/2\" dual POC to 6,000 psi.",
     description:
       "1/2\" stainless steel dual pilot-operated check valve for pressures up to 6,000 psi.",
-    image: "/images/check.jpg",
+    image: "/images/bis/products/2xpc50.webp",
     port: "1/2\"",
     pressurePsi: 6000,
     pressureLabel: "6,000 psi",
@@ -2333,7 +2337,7 @@ export const products: Product[] = [
     summary: "1/8\" lever-operated check to 2,000 psi.",
     description:
       "1/8\" stainless steel lever-operated check valve for pressures up to 2,000 psi.",
-    image: "/images/check.jpg",
+    image: "/images/bis/products/lever-operated-check.webp",
     port: "1/8\"",
     pressurePsi: 2000,
     pressureLabel: "2,000 psi",

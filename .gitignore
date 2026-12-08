@@ -50,6 +50,6 @@ next-env.d.ts
 /New Images/
 /Screenshots/
 /tmp/
-/email-to-bis.txt
+/email-*.txt
 /scripts/*
 !/scripts/sync-datasheets.mjs
